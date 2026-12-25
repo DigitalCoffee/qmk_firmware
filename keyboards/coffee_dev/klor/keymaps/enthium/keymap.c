@@ -61,11 +61,13 @@ enum custom_keycodes {
     RD_OA,
     RD_NF,
     RD_YI,
-    SD_EDASH,
+    RD_IDASH,
     SD_SW,
     RD_ADOT,
     RD_HM,
     RD_TG,
+    RD_WENTER,
+    RD_ZS,
     COMB_ARC_SPC,
     COMB_ARC_R,
 };
@@ -78,8 +80,8 @@ enum custom_keycodes {
 
 #define GUI_C MT(MOD_LGUI, KC_C)
 #define ALT_I MT(MOD_LALT, KC_I)
-#define CTRL_A MT(MOD_LCTL, KC_A)
-#define SFT_E MT(MOD_LSFT, KC_E)
+#define CTRL_E MT(MOD_LCTL, KC_E)
+#define SFT_A MT(MOD_LSFT, KC_A)
 
 // RIGHT HAND HOME ROW MODS ├───────────────────────────────────┐
 
@@ -207,23 +209,23 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
    ╺━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━╸
 
    ┌───────────────────────────────────────────────────────────┐
-   │ a l p h a   ( E n t h i u m   v 1 4 )                     │
+   │ a l p h a   ( E n t h i u m   v 1 5 )                     │
    └───────────────────────────────────────────────────────────┘
              ┌─────────┬─────────┬─────────┬─────────┬─────────┐                    ┌─────────┬─────────┬─────────┬─────────┬─────────┐
-             │    Q    │    Y    │    O    │    U    │    =    │ ╭╮╭╮╭╮╭╮╭╮╭╮╭╮╭╮╭╮ │    X    │    L    │    D    │    P    │    Z    │
+             │    Q    │    Y    │    U    │    O    │    ;    │ ╭╮╭╮╭╮╭╮╭╮╭╮╭╮╭╮╭╮ │    X    │    L    │    D    │    P    │    Z    │
    ┌─────────┼─────────┼─────────┼─────────┼─────────┼─────────┤ │╰╯╰╯╰╯╰╯╰╯╰╯╰╯╰╯│ ├─────────┼─────────┼─────────┼─────────┼─────────┼─────────┐
-   │    B    │    C    │    I    │    A    │    E    │    -    ├─╯                ╰─┤    K    │    H    │    T    │    N    │    S    │    W    │
+   │    B    │    C    │    I    │    E    │    A    │    `    ├─╯                ╰─┤    K    │    H    │    T    │    N    │    S    │    W    │
    ├─────────┼─────────┼─────────┼─────────┼─────────┼─────────┤╭────────╮╭────────╮├─────────┼─────────┼─────────┼─────────┼─────────┼─────────┤
-   │   TAB   │    '    │    `    │    .    │    ;    │    /    ││  MUTE  ││PLY/PSE ││    J    │    M    │    G    │    F    │    V    │  ENTER  │
+   │   TAB   │    '    │    -    │    =    │    .    │    /    ││  MUTE  ││PLY/PSE ││    J    │    M    │    G    │    F    │    V    │  ENTER  │
    └─────────┴─────────┴─────────┼─────────┼─────────┼─────────┼╰────────╯╰────────╯┼─────────┼─────────┼─────────┼─────────┴─────────┴─────────┘
                                  │    _    │  SPACE  │ARCANE L │   ESC   ││  BSPCE  │ARCANE R │    R    │   OSS   │
                                  └─────────┴─────────┴─────────┴─────────┘└─────────┴─────────┴─────────┴─────────┘ */
 
    [_ALPHA] = LAYOUT_polydactyl(
  //╷         ╷         ╷         ╷         ╷         ╷         ╷         ╷╷         ╷         ╷         ╷         ╷         ╷         ╷         ╷
-               KC_Q,     KC_Y,     KC_O,     KC_U,     KC_EQL,                        KC_X,     KC_L,     KC_D,     KC_P,     KC_Z,
-     KC_B,     GUI_C,    ALT_I,    CTRL_A,   SFT_E,    KC_MINS,                       KC_K,     SFT_H,    CTRL_T,   ALT_N,    GUI_S,    KC_W,
-     KC_TAB,   KC_QUOT,  KC_GRV,   KC_DOT,   KC_SCLN,  KC_SLSH,  KC_MUTE,   KC_MPLY,  KC_J,     KC_M,     KC_G,     KC_F,     KC_V,     KC_ENT,
+               KC_Q,     KC_Y,     KC_U,     KC_O,     KC_SCLN,                       KC_X,     KC_L,     KC_D,     KC_P,     KC_Z,
+     KC_B,     GUI_C,    ALT_I,    CTRL_E,   SFT_A,    KC_GRV,                        KC_K,     SFT_H,    CTRL_T,   ALT_N,    GUI_S,    KC_W,
+     KC_TAB,   KC_QUOT,  KC_MINS,  KC_EQL,   KC_DOT,   KC_SLSH,  KC_MUTE,   KC_MPLY,  KC_J,     KC_M,     KC_G,     KC_F,     KC_V,     KC_ENT,
                                    GUI_UNDS, CRSR_SPC, NUM_ARCL, SYS_ESC,   KC_BSPC,  ARC_R,    SYM_R,    OS_LSFT
 ),
 
@@ -399,23 +401,23 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
    ╺━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━╸
 
    ┌───────────────────────────────────────────────────────────┐
-   │ t y p i n g   p r a c t i c e   ( E n t h i u m   v 1 4 ) │
+   │ t y p i n g   p r a c t i c e   ( E n t h i u m   v 1 5 ) │
    └───────────────────────────────────────────────────────────┘
              ┌─────────┬─────────┬─────────┬─────────┬─────────┐                    ┌─────────┬─────────┬─────────┬─────────┬─────────┐
-             │    Q    │    Y    │    O    │    U    │    =    │ ╭╮╭╮╭╮╭╮╭╮╭╮╭╮╭╮╭╮ │    X    │    L    │    D    │    P    │    Z    │
+             │    Q    │    Y    │    U    │    O    │    ;    │ ╭╮╭╮╭╮╭╮╭╮╭╮╭╮╭╮╭╮ │    X    │    L    │    D    │    P    │    Z    │
    ┌─────────┼─────────┼─────────┼─────────┼─────────┼─────────┤ │╰╯╰╯╰╯╰╯╰╯╰╯╰╯╰╯│ ├─────────┼─────────┼─────────┼─────────┼─────────┼─────────┐
-   │    B    │    C    │    I    │    A    │    E    │    -    ├─╯                ╰─┤    K    │    H    │    T    │    N    │    S    │    W    │
+   │    B    │    C    │    I    │    E    │    A    │    `    ├─╯                ╰─┤    K    │    H    │    T    │    N    │    S    │    W    │
    ├─────────┼─────────┼─────────┼─────────┼─────────┼─────────┤╭────────╮╭────────╮├─────────┼─────────┼─────────┼─────────┼─────────┼─────────┤
-   │   TAB   │    '    │    `    │    .    │    ;    │    /    ││  MUTE  ││PLY/PSE ││    J    │    M    │    G    │    F    │    V    │  ENTER  │
+   │   TAB   │    '    │    -    │    =    │    .    │    /    ││  MUTE  ││PLY/PSE ││    J    │    M    │    G    │    F    │    V    │  ENTER  │
    └─────────┴─────────┴─────────┼─────────┼─────────┼─────────┼╰────────╯╰────────╯┼─────────┼─────────┼─────────┼─────────┴─────────┴─────────┘
                                  │    _    │  SPACE  │ARCANE L │   ESC   ││BASE LAYR│ARCANE R │    R    │   OSS   │
                                  └─────────┴─────────┴─────────┴─────────┘└─────────┴─────────┴─────────┴─────────┘ */
 
    [_TYPING] = LAYOUT_polydactyl(
  //╷         ╷         ╷         ╷         ╷         ╷         ╷         ╷╷         ╷         ╷         ╷         ╷         ╷         ╷         ╷
-               KC_Q,     KC_Y,     KC_O,     KC_U,     KC_EQL,                        KC_X,     KC_L,     KC_D,     KC_P,     KC_Z,
-     KC_B,     KC_C,     KC_I,     KC_A,     KC_E,     KC_MINS,                       KC_K,     KC_H,     KC_T,     KC_N,     KC_S,     KC_W,
-     KC_TAB,   KC_QUOT,  KC_GRV,   KC_DOT,   KC_SCLN,  KC_SLSH,  KC_MUTE,   KC_MPLY,  KC_J,     KC_M,     KC_G,     KC_F,     KC_V,     KC_ENT,
+               KC_Q,     KC_Y,     KC_U,     KC_O,     KC_SCLN,                       KC_X,     KC_L,     KC_D,     KC_P,     KC_Z,
+     KC_B,     KC_C,     KC_I,     KC_E,     KC_A,     KC_GRV,                        KC_K,     KC_H,     KC_T,     KC_N,     KC_S,     KC_W,
+     KC_TAB,   KC_QUOT,  KC_MINS,  KC_EQL,   KC_DOT,   KC_SLSH,  KC_MUTE,   KC_MPLY,  KC_J,     KC_M,     KC_G,     KC_F,     KC_V,     KC_ENT,
                                    KC_UNDS,  KC_SPC,   ARC_L,    KC_ESC,    BASE_LYR, ARC_R,    KC_R,     OS_LSFT
  ),
 
@@ -922,11 +924,13 @@ bool process_record_user(uint16_t keycode, keyrecord_t *record) {
             case RD_OA:     SEND_STRING("oa"); break;
             case RD_NF:     SEND_STRING("nf"); break;
             case RD_YI:     SEND_STRING("yi"); break;
-            case SD_EDASH:  SEND_STRING("e-"); break;
+            case RD_IDASH:  SEND_STRING("i-"); break;
             case SD_SW:     SEND_STRING("sw"); break;
             case RD_ADOT:   SEND_STRING("a."); break;
             case RD_HM:     SEND_STRING("hm"); break;
             case RD_TG:     SEND_STRING("tg"); break;
+            case RD_WENTER: SEND_STRING("w\n"); break;
+            case RD_ZS:     SEND_STRING("zs"); break;
         }
     }
 
@@ -1008,7 +1012,7 @@ char get_last_hand_user(uint16_t keycode, keyrecord_t* record) {
         case RD_UE:
         case RD_OA:
         case RD_YI:
-        case SD_EDASH:
+        case RD_IDASH:
         case RD_ADOT:
         case COMB_ARC_SPC:
             return 'L';
@@ -1016,6 +1020,8 @@ char get_last_hand_user(uint16_t keycode, keyrecord_t* record) {
         case SD_SW:
         case RD_HM:
         case RD_TG:
+        case RD_WENTER:
+        case RD_ZS:
         case COMB_ARC_R:
             return 'R';
     }
@@ -1027,9 +1033,9 @@ void process_arcane_same_hand(uint16_t keycode, keyrecord_t* record) {
 
     switch (last_keycode) {
         case KC_A:
-        case CTRL_A: set_last_keycode(KC_O); break;
+        case SFT_A: set_last_keycode(KC_O); break;
         case KC_E:
-        case SFT_E: set_last_keycode(KC_U); break;
+        case CTRL_E: set_last_keycode(KC_U); break;
         case KC_H:
         case SFT_H: set_last_keycode(KC_L); break;
         case KC_J: set_last_keycode(KC_K); break;
@@ -1056,12 +1062,12 @@ void process_arcane_opposite_hand(uint16_t keycode, keyrecord_t* record) {
 uint16_t get_skip_magic_keycode_user(uint16_t keycode, uint8_t mods) {
     switch (keycode) {
         case KC_A:
-        case CTRL_A: return KC_O;
+        case SFT_A: return KC_O;
         case KC_B: return KC_C;
         case KC_C:
         case GUI_C: return KC_B;
         case KC_D: return KC_T;
-//      case SFT_E:
+//      case CTRL_E:
         case KC_F: return KC_N;
         case KC_G: return KC_T;
         case KC_H:
